@@ -34,4 +34,7 @@
     "typescript-eslint": "^8.75.0",
     "vercel": "^69.1.0"
   }
+  "overrides": {
+  "jose": "^5.9.6"
+}
 }
