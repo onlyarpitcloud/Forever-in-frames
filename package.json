@@ -1,0 +1,37 @@
+{
+  "name": "forever-in-frames",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "dev:vercel": "vercel dev --listen 3000",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "@vitejs/plugin-react": "5.1.1",
+    "firebase": "^13.5.0",
+    "firebase-admin": "^14.6.0",
+    "framer-motion": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "react-router-dom": "latest",
+    "vite": "7.2.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@vercel/node": "^40.0.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "typescript": "latest",
+    "typescript-eslint": "^8.75.0",
+    "vercel": "^69.1.0"
+  }
+}

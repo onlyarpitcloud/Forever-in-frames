@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/data.ts","./src/firebase.ts","./src/main.tsx","./src/supabase.ts","./src/types.ts","./src/vite-env.d.ts","./src/components/sketchreveal.tsx","./src/pages/dashboard.tsx","./src/pages/experience.tsx","./src/pages/login.tsx"],"version":"6.0.3"}
