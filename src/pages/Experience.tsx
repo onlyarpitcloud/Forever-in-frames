@@ -48,9 +48,40 @@ export default function Experience(){const {token}=useParams();const [experience
  if(loading)return <main className="experience"><div className="loader"><span/><p>Preparing something just for you…</p></div></main>
  if(loadError)return <main className="experience"><section className="screen"><p className="error" role="alert">{loadError}</p></section></main>
  return <main className="experience"><audio ref={audioRef} loop src={experience.musicUrl} muted={muted} onError={()=>setAudioError('Background music could not be loaded.')}/><button className="sound-button" onClick={toggleMuted} aria-label={muted?'Unmute music':'Mute music'}>{muted?'♪ off':'♪ on'}</button>{audioError&&<p className="error" role="status" style={{position:'fixed',zIndex:20,right:18,top:58,maxWidth:'min(320px, calc(100vw - 36px))'}}>{audioError}</p>}<AnimatePresence mode="wait">
- {screen===0&&<motion.section key="welcome" className="screen welcome" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0,y:-20}}><motion.div initial={{scale:.94,opacity:0}} animate={{scale:1,opacity:1}} transition={{duration:1.2}}><div className="floating-heart">♡</div><p className="eyebrow">{experience.nickname?`For ${experience.nickname}`:'A private little world'}</p><h1>Some memories deserve more than just a photograph.</h1><p className="subtitle">A little world, made just for you.</p>{experience.openingMessage&&<p className="opening">{experience.openingMessage}</p>}<button className="primary begin" onClick={begin}>Begin the Experience <span>❤️</span></button></motion.div></motion.section>}
- {screen===1&&<motion.section key="questions" className="screen questions" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}><motion.div key={question} initial={{opacity:0,x:30}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-30}}><p className="progress-label">{question+1} of {questions.length}</p><div className="progress"><span style={{width:`${((question+1)/questions.length)*100}%`}}/></div><h2>{questions[question]}</h2>{question<4&&<textarea autoFocus maxLength={5000} disabled={savingAnswer} value={answer} onChange={e=>setAnswer(e.target.value)} placeholder="Write from your heart…"/>}{answerError&&<p className="error" role="alert">{answerError}</p>}<button className="primary" onClick={nextQuestion} disabled={savingAnswer}>{savingAnswer?'Saving…':question===4?'Show my surprise':'Continue'}</button></motion.div></motion.section>}
- {screen===2&&<motion.section key="heart" className="screen heart-screen" initial={{opacity:0}} animate={{opacity:1}}><div className="heart-stage"><p className="eyebrow">A few moments of us</p>{experience.photos.length>0?<div className="heart-canvas" style={{width:'min(92vw, 440px)',height:'auto',aspectRatio:'360 / 430',animation:shown===galleryTiles.length?'heartGlow 2.4s ease-in-out infinite alternate':'none'}}>{galleryTiles.slice(0,shown).map(({photo,point,slot})=><motion.img key={`${photo.id}-${slot}`} src={photo.url} alt="A memory" initial={{opacity:0,scale:.2}} animate={{opacity:1,scale:1}} transition={{duration:.6,ease:'easeOut'}} style={{left:`${point.x}%`,top:`${point.y}%`,translate:'-50% -50%',width:'clamp(30px,10vw,46px)',height:'clamp(30px,10vw,46px)'}}/> )}</div>:<div className="empty-heart"><span>♡</span><p>No gallery photographs were saved to this link. Please ask the creator to generate a new private link.</p></div>}</div>{shown===galleryTiles.length&&experience.photos.length>0&&<motion.p className="heart-message" initial={{opacity:0}} animate={{opacity:1}}>Every picture holds a memory, but every memory leads me back to you.</motion.p>}{shown===galleryTiles.length&&experience.photos.length>0&&<motion.button className="primary continue-heart" initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} onClick={()=>setScreen(3)}>One more thing</motion.button>}</motion.section>}
+ {screen===0&&<motion.section key="welcome" className="screen welcome" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0,y:-20}}>
+  <motion.div initial={{scale:.94,opacity:0}} animate={{scale:1,opacity:1}} transition={{duration:1.2}}>
+   <div className="floating-heart">♡</div>
+   <p className="eyebrow">{experience.nickname?`For ${experience.nickname}`:'A private little world'}</p>
+   {experience.openingMessage&&<p className="opening">{experience.openingMessage}</p>}
+   <h1>Some memories deserve more than just a photograph.</h1>
+   <p className="subtitle">A little world, made just for you.</p>
+   <button className="primary begin" onClick={begin}>Begin the Experience <span>❤️</span></button>
+  </motion.div>
+ </motion.section>}
+ {screen===1&&<motion.section key="questions" className="screen questions" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}>
+  <motion.div key={question} initial={{opacity:0,x:30}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-30}}>
+   <p className="progress-label">{question+1} of {questions.length}</p>
+   <div className="progress"><span style={{width:`${((question+1)/questions.length)*100}%`}}/></div>
+   <h2>{questions[question]}</h2>
+   {question===1&&experience.favouriteMemory&&<p className="opening">{experience.favouriteMemory}</p>}
+   {question===2&&experience.specialThings&&<p className="opening">{experience.specialThings}</p>}
+   {question<4&&<textarea autoFocus maxLength={5000} disabled={savingAnswer} value={answer} onChange={e=>setAnswer(e.target.value)} placeholder="Write from your heart…"/>}
+   {answerError&&<p className="error" role="alert">{answerError}</p>}
+   <button className="primary" onClick={nextQuestion} disabled={savingAnswer}>{savingAnswer?'Saving…':question===4?'Show my surprise':'Continue'}</button>
+  </motion.div>
+ </motion.section>}
+ {screen===2&&<motion.section key="heart" className="screen heart-screen" initial={{opacity:0}} animate={{opacity:1}}>
+  <div className="heart-stage">
+   <p className="eyebrow">A few moments of us</p>
+   {experience.photos.length>0
+    ?<div className="heart-canvas" style={{width:'min(92vw, 440px)',height:'auto',aspectRatio:'360 / 430',animation:shown===galleryTiles.length?'heartGlow 2.4s ease-in-out infinite alternate':'none'}}>
+      {galleryTiles.slice(0,shown).map(({photo,point,slot})=><motion.img key={`${photo.id}-${slot}`} src={photo.url} alt="A memory" initial={{opacity:0,scale:.2}} animate={{opacity:1,scale:1}} transition={{duration:.6,ease:'easeOut'}} style={{left:`${point.x}%`,top:`${point.y}%`,translate:'-50% -50%',width:'clamp(34px,10vw,50px)',height:'clamp(34px,10vw,50px)'}}/> )}
+     </div>
+    :<div className="empty-heart"><span>♡</span><p>No gallery photographs were saved to this link. Please ask the creator to generate a new private link.</p></div>}
+  </div>
+  {shown===galleryTiles.length&&experience.photos.length>0&&<motion.p className="heart-message" initial={{opacity:0}} animate={{opacity:1}}>Every picture holds a memory, but every memory leads me back to you.</motion.p>}
+  {shown===galleryTiles.length&&experience.photos.length>0&&<motion.button className="primary continue-heart" initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} onClick={()=>setScreen(3)}>One more thing</motion.button>}
+ </motion.section>}
  {screen===3&&<motion.section key="sketch" className="screen sketch-screen" initial={{opacity:0}} animate={{opacity:1}} transition={{duration:1.2}}><motion.p className="eyebrow" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.4}}>And there's one more thing…</motion.p><motion.div className="sketch-reveal" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:1.4,duration:1.8}}><SketchReveal src={experience.specialPhotoUrl||''}/></motion.div><motion.button className="primary continue-heart" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:4}} onClick={()=>setScreen(4)}>Read my message</motion.button></motion.section>}
  {screen===4&&<motion.section key="final" className="screen final" initial={{opacity:0}} animate={{opacity:1}}><motion.div initial={{opacity:0,y:25}} animate={{opacity:1,y:0}} transition={{duration:1.5}}><p className="eyebrow">Always &amp; forever</p>{experience.finalMessage&&<h1>{experience.finalMessage}</h1>}<p className="signature">Forever yours <span>❤️</span></p><button className="ghost-button" onClick={replay}>Replay the experience</button></motion.div></motion.section>}
  </AnimatePresence></main>
