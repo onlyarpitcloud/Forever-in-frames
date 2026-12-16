@@ -6,6 +6,25 @@ service cloud.firestore {
                   || (request.auth != null && resource.data.ownerUid == request.auth.uid);
       allow create: if request.auth != null && request.resource.data.ownerUid == request.auth.uid;
       allow update, delete: if request.auth != null && resource.data.ownerUid == request.auth.uid;
+
+      match /recipientAnswers/{answerId} {
+        allow create: if get(/databases/$(database)/documents/experiences/$(experienceId)).data.published == true
+                      && request.resource.data.keys().hasAll(['responseId', 'questionIndex', 'question', 'answer', 'submittedAt'])
+                      && request.resource.data.keys().hasOnly(['responseId', 'questionIndex', 'question', 'answer', 'submittedAt'])
+                      && request.resource.data.responseId is string
+                      && request.resource.data.responseId.size() <= 100
+                      && request.resource.data.questionIndex is int
+                      && request.resource.data.questionIndex >= 0
+                      && request.resource.data.questionIndex <= 4
+                      && request.resource.data.question is string
+                      && request.resource.data.question.size() <= 200
+                      && request.resource.data.answer is string
+                      && request.resource.data.answer.size() <= 5000
+                      && request.resource.data.submittedAt == request.time;
+        allow read: if request.auth != null
+                    && get(/databases/$(database)/documents/experiences/$(experienceId)).data.ownerUid == request.auth.uid;
+        allow update, delete: if false;
+      }
     }
   }
 }
