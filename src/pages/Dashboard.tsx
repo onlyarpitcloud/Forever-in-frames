@@ -7,6 +7,7 @@ import { blankExperience } from '../data'
 import type { Experience, MemoryPhoto } from '../types'
 
 const photoTypes=['image/jpeg','image/png','image/webp']
+const maxGalleryPhotos=30
 
 async function mediaRequest(action:'signed-upload'|'signed-download'|'delete',path:string,expiresIn=3600){
  const token=auth?.currentUser ? await auth.currentUser.getIdToken() : ''
@@ -49,13 +50,15 @@ export default function Dashboard(){
   if(uploadInProgress.current){setNotice('Wait for the current upload to finish before adding more media.');return}
   const valid=validateFiles(files)
   if(valid.length!==files.length)setNotice('Only JPG, PNG or WebP files up to 12 MB are accepted.')
-  const allowed=30-experience.photos.length
-  if(allowed<=0){setNotice('The Memory Gallery already has 30 photographs.');return}
+  const allowed=maxGalleryPhotos-experience.photos.length
+  if(allowed<=0){setNotice(`The Memory Gallery already has ${maxGalleryPhotos} photographs.`);return}
+  const filesToUpload=valid.slice(0,allowed)
+  if(filesToUpload.length<valid.length)setNotice(`The Memory Gallery holds up to ${maxGalleryPhotos} photographs. Only ${filesToUpload.length} more can be added.`)
   uploadInProgress.current=true
   setUploading(true)
   let nextPhotos=[...experience.photos]
   try{
-   for(const file of valid.slice(0,allowed)){
+   for(const file of filesToUpload){
     if(nextPhotos.some(p=>p.name===file.name&&p.size===file.size&&p.lastModified===file.lastModified)){setNotice('A matching photograph was already added; duplicate uploads were skipped.');continue}
     const photoId=crypto.randomUUID()
     const path=`experiences/${uid}/photos/${photoId}-${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`
